@@ -1,0 +1,57 @@
+.profileBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #fff;
+  padding: 24px 20px;
+  border-radius: 16px;
+}
+
+.profileBlock .avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.profileBlock .profileName {
+  font-weight: 600;
+  font-size: 24px;
+  color: #151515;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.profileBlock .profileRole {
+  font-weight: 500;
+  font-size: 18px;
+  color: #151515;
+  margin-bottom: 6px;
+}
+
+.profileBlock .profileDept {
+  font-weight: 400;
+  font-size: 18px;
+  color: #2f80ed;
+  margin-bottom: 20px;
+}
+
+.profileBlock .feedbackBtn {
+  text-transform: none;
+  background-color: #fff;
+  color: #151515;
+  font-weight: 500;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #c4c4c4;
+  box-shadow: none;
+  padding-block: 10px;
+}
+
+.profileBlock .buttonIcon {
+  width: 24px;
+  height: 24px;
+  color: #151515;
+}

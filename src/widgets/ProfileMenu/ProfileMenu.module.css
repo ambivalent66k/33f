@@ -1,0 +1,30 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.container .tabPanel {
+  flex: 1;
+  padding: 12px;
+}
+
+.container .tab {
+  font-weight: 500;
+  text-transform: none;
+  min-height: 22px;
+  padding: 8px 0;
+}
+
+.container .activeTab {
+  background-color: #56ccf2;
+  border-radius: 24px;
+  outline: none;
+  color: #353535;
+}
+
+.container .tab:focus {
+  border: none;
+  outline: none;
+  border-radius: 24px;
+}

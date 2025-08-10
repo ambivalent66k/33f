@@ -1,0 +1,38 @@
+.achievementsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.header {
+  font-weight: 500;
+  font-size: 22px;
+  color: #151515;
+}
+
+.iconsRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.icon {
+  font-size: 70px;
+  color: #56ccf2;
+}
+
+.viewAllLink {
+  font-weight: 500;
+  font-size: 16px;
+  color: #2f80ed;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.viewAllLink:hover {
+  text-decoration: none;
+  color: #005aaa;
+}

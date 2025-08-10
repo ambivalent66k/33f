@@ -1,0 +1,26 @@
+.page {
+  background-color: #ecf2f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 15% 25% 50%;
+  height: calc(100vh - 60px);
+}
+
+.sideMenu {
+  height: 100%;
+}
+
+.profileSidebar {
+  height: 100%;
+}
+
+.achievements {
+  padding: 20px;
+  height: 100%;
+}

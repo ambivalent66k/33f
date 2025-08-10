@@ -1,0 +1,35 @@
+.nav {
+  background-color: #ecf2f9;
+  padding: 0 40px 20px 20px;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #847f7f;
+  user-select: none;
+  transition: color 0.3s;
+  line-height: 1.2;
+}
+
+.listItem:hover {
+  color: #02162c;
+}
+
+.icon {
+  max-width: 22px;
+}
