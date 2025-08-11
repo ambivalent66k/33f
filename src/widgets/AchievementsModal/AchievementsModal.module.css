@@ -1,0 +1,238 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 22, 44, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal {
+  max-width: 400px;
+  width: 90%;
+  border: 2px solid #d9e1ec;
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(145deg, #ffffff, #ecf2f9);
+  box-shadow: 0 12px 36px rgba(2, 22, 44, 0.25), 0 6px 12px rgba(2, 22, 44, 0.2);
+  position: relative;
+  overflow: hidden;
+  animation: scaleIn 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modal[data-status="earned"] {
+  animation: scaleIn 0.3s ease, sparkleBurst 1.5s ease-in-out,
+    intenseGlow 1.5s ease-in-out forwards;
+}
+
+.modal[data-status="earned"]::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 130%;
+  height: 130%;
+  background: radial-gradient(circle, rgba(0, 170, 230, 0.4), transparent);
+  opacity: 0;
+  animation: burst 1.5s ease-out;
+  z-index: 0;
+}
+
+.modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(0, 170, 230, 0.1),
+    transparent 50%
+  );
+  opacity: 0.5;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #02162c;
+  font-size: 18px;
+  width: 26px;
+  height: 26px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+  transition: color 0.3s ease, transform 0.3s ease;
+  padding: 4px;
+}
+
+.closeButton:hover {
+  color: #00aae6;
+  transform: scale(1.1);
+}
+
+.iconWrapper {
+  margin-bottom: 16px;
+  color: #00aae6;
+  font-size: 96px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+  z-index: 1;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.iconWrapper[data-status="not_earned"] {
+  color: #c4c4c4;
+}
+
+.iconWrapper[data-status="in_progress"] {
+  color: #c4c4c4;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 16px 0;
+  color: #02162c;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.description {
+  font-size: 1rem;
+  text-align: center;
+  margin: 0 0 20px 0;
+  color: #02162c;
+  line-height: 1.5;
+  z-index: 1;
+}
+
+.progressSection {
+  width: 100%;
+  margin-bottom: 20px;
+  z-index: 1;
+}
+
+.progressBarWrapper {
+  width: 100%;
+  background-color: #d0d7e0;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 24px;
+  box-shadow: inset 0 2px 4px rgba(2, 22, 44, 0.1);
+}
+
+.progressBar {
+  height: 100%;
+  color: var(--progress-color, #ffffff);
+  width: var(--progress-width, 0);
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 12px;
+  white-space: nowrap;
+  background: linear-gradient(to right, #00aae6, #4cc1f0);
+  transition: width 0.5s ease-in-out;
+}
+
+.progressBar[data-progress="0"] {
+  width: 40px;
+  background: transparent;
+  color: #02162c;
+  --progress-color: #02162c;
+}
+
+.progressTextInside {
+  font-size: 16px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.dateSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.875rem;
+  color: #02162c;
+  z-index: 1;
+}
+
+.dateLabel {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dateValue {
+  font-weight: 400;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.5) drop-shadow(0 0 15px rgba(0, 170, 230, 0.7));
+    transform: scale(1.02);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes intenseGlow {
+  0% {
+    box-shadow: 0 12px 36px rgba(2, 22, 44, 0.25),
+      0 6px 12px rgba(2, 22, 44, 0.2), 0 0 20px rgba(0, 170, 230, 0.7);
+  }
+  100% {
+    box-shadow: 0 20px 64px rgba(2, 22, 44, 0.4),
+      0 10px 24px rgba(2, 22, 44, 0.35), 0 0 48px rgba(0, 170, 230, 1);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}

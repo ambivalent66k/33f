@@ -21,7 +21,7 @@ function TabPanel({ children, value, index }) {
 }
 
 export default function ProfileMenu() {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState(4);
 
   const handleChange = (_event, newValue) => {
     setActiveTab(newValue);

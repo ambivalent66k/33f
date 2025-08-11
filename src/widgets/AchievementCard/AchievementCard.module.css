@@ -1,0 +1,157 @@
+.card {
+  height: 240px;
+  max-width: 220px;
+  border: 1px solid #ecf2f9;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(145deg, #ffffff, #ecf2f9);
+  box-shadow: 0 6px 16px rgba(2, 22, 44, 0.1), 0 2px 4px rgba(2, 22, 44, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  cursor: default;
+  margin: 10px 1.5%;
+  position: relative;
+  overflow: hidden;
+}
+
+.card[data-status="earned"] {
+  box-shadow: 0 6px 16px rgba(2, 22, 44, 0.1), 0 2px 4px rgba(2, 22, 44, 0.05),
+    0 0 10px rgba(0, 170, 230, 0.5);
+  animation: earned-pulse 2.5s ease-in-out infinite;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(2, 22, 44, 0.15), 0 3px 6px rgba(2, 22, 44, 0.1);
+  background: linear-gradient(145deg, #ecf2f9, #ffffff);
+}
+
+.card[data-status="earned"]:hover {
+  box-shadow: 0 8px 20px rgba(2, 22, 44, 0.15), 0 3px 6px rgba(2, 22, 44, 0.1),
+    0 0 14px rgba(0, 170, 230, 0.7);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(0, 170, 230, 0.1),
+    transparent 50%
+  );
+  opacity: 0.5;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+  opacity: 0.7;
+}
+
+.iconWrapper {
+  margin-bottom: 12px;
+  color: #00aae6;
+  font-size: 78px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.iconWrapper[data-status="not_earned"] {
+  color: #c4c4c4;
+}
+
+.iconWrapper[data-status="in_progress"] {
+  color: #c4c4c4;
+}
+
+.card:hover .iconWrapper {
+  transform: scale(1.1);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 12px 0;
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 4.5em;
+  line-height: 1.5em;
+  word-break: break-word;
+  white-space: normal;
+  color: #02162c;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.progressBarWrapper {
+  width: 100%;
+  background-color: #d0d7e0;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 18px;
+  box-shadow: inset 0 2px 4px rgba(2, 22, 44, 0.1);
+  z-index: 1;
+}
+
+.progressBar {
+  height: 100%;
+  color: var(--progress-color, #ffffff);
+  width: var(--progress-width, 0);
+  min-width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 12px;
+  white-space: nowrap;
+  background: linear-gradient(to right, #00aae6, #4cc1f0);
+  transition: width 0.5s ease-in-out;
+}
+
+.progressBar[data-progress="0"] {
+  width: 30px;
+  background: transparent;
+  color: #02162c;
+  --progress-color: #02162c;
+}
+
+.progressTextInside {
+  font-size: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes earned-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
