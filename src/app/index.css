@@ -12,13 +12,16 @@ body,
 #root {
   margin: 0;
   padding: 0;
-  height: 100%;
   width: 100%;
   background-color: var(--color-light-gray);
   color: var(--color-dark-blue);
   font-family: var(--font-primary);
   font-weight: 400;
   line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 @font-face {
@@ -45,6 +48,10 @@ body {
   color: #02162c;
   margin: 0;
   min-height: 100vh;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 h1,
@@ -54,13 +61,6 @@ h4,
 h5,
 h6 {
   font-weight: 500;
-}
-
-body {
-  min-width: 320px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
 }
 
 a {
@@ -97,14 +97,15 @@ button:focus-visible {
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: var(--color-dark-blue);
-    background-color: var(--color-light-gray);
+    color: #213547;
+    background-color: #ffffff;
   }
   a:hover {
     color: #747bff;
   }
   button {
-    background-color: var(--color-white);
-    color: var(--color-dark-blue);
+    background-color: #f9f9f9;
   }
 }
+
+

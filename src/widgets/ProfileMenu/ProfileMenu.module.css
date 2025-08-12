@@ -7,6 +7,8 @@
 .container .tabPanel {
   flex: 1;
   padding: 12px;
+  min-height: 0;
+  padding-bottom: 0;
 }
 
 .container .tab {
