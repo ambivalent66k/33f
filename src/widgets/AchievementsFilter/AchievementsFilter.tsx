@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback } from "react";
 import {
   FormControl,
   InputLabel,
@@ -9,14 +9,16 @@ import {
 } from "@mui/material";
 import styles from "./AchievementsFilter.module.css";
 
-export const AchievementsFilter = ({ onFilterChange }) => {
-  const [selectedFilter, setSelectedFilter] = useState("all");
+type Props = {
+  value: "all" | "earned" | "in_progress" | "not_earned";
+  onFilterChange: (value: "all" | "earned" | "in_progress" | "not_earned") => void;
+};
 
-  const handleChange = (event) => {
-    const value = event.target.value;
-    setSelectedFilter(value);
-    onFilterChange(value);
-  };
+export const AchievementsFilter = ({ value, onFilterChange }: Props) => {
+  const handleChange = useCallback((event) => {
+    const v = event.target.value;
+    onFilterChange(v);
+  }, [onFilterChange]);
 
   return (
     <Box className={styles.container}>
@@ -25,7 +27,7 @@ export const AchievementsFilter = ({ onFilterChange }) => {
         <Select
           labelId="achievement-filter-label"
           id="achievement-filter"
-          value={selectedFilter}
+          value={value}
           label="Фильтр по статусу"
           onChange={handleChange}
         >

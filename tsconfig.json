@@ -9,6 +9,12 @@
       "@features/*": ["features/*"],
       "@entities/*": ["entities/*"],
       "@shared/*": ["shared/*"]
-    }
+    },
+    "target": "ES5",       // оставляем ES5
+    "lib": ["DOM", "ES2017"],  // добавляем ES2017 для Promise/async
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true
   }
 }

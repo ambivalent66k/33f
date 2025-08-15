@@ -47,14 +47,14 @@ export interface Achievement {
   photoUrl?: string;
   requiredProgress: number;
   groups: Group[];
-  isLocked: boolean;
+  locked: boolean;
 }
 
 export interface AchievementRequest {
   title: string;
   description: string;
   photoName: string;
-  isLocked: boolean;
+  locked: boolean;
   requiredProgress: number;
   groupIds: number[];
 }
@@ -73,4 +73,13 @@ export interface GroupRequest {
 export interface ImageResponse {
   photoName: string;
   url: string;
+}
+
+export interface DashboardStats {
+  totalCountAchievements: number;
+  totalNotLockedAchievements: number;
+  totalLockedAchievements: number;
+  totalActiveUsers: number;
+  countAchievementsIssuedByMonth: number;
+  countAchievementGroups: number;
 }

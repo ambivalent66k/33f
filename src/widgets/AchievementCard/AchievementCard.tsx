@@ -1,16 +1,17 @@
-import * as MuiIcons from "@mui/icons-material";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import styles from "./AchievementCard.module.css";
 
 export const AchievementCard = ({ achievement, onClick }) => {
-  const { name, progress, icon, status } = achievement;
-
-  const IconComponent =
-    icon && MuiIcons[icon] ? MuiIcons[icon] : MuiIcons["HelpOutline"];
+  const { name, progress, status, photoUrl } = achievement;
 
   return (
     <div className={styles.card} data-status={status} onClick={onClick}>
       <div className={styles.iconWrapper} data-status={status}>
-        <IconComponent fontSize="inherit" />
+        {photoUrl ? (
+          <img className={styles.image} src={photoUrl} alt={name} />
+        ) : (
+          <HelpOutlineIcon fontSize="inherit" />
+        )}
       </div>
 
       <h3 className={styles.title}>{name}</h3>

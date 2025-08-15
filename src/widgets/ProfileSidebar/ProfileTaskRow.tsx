@@ -1,4 +1,3 @@
-// src/widgets/ProfileSidebar/TaskRow.tsx
 import { Typography, IconButton } from "@mui/material";
 import { ArrowForwardIos } from "@mui/icons-material";
 import styles from "./ProfileTaskRow.module.css";

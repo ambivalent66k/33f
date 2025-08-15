@@ -1,0 +1,25 @@
+.addButton {
+  margin: 0;
+  height: 56px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 16px;
+  background-color: #56ccf2;
+}
+
+.addButton:hover {
+  background-color: #0095cc;
+}
+
+.form {
+  min-width: 400px;
+}
+
+.form > * {
+  margin-bottom: 16px;
+}
+
+.form > *:last-child {
+  margin-bottom: 0;
+}
+

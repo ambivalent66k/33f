@@ -47,6 +47,7 @@
   opacity: 0;
   animation: burst 1.5s ease-out;
   z-index: 0;
+  pointer-events: none;
 }
 
 .modal::before {
@@ -64,6 +65,7 @@
   opacity: 0.5;
   z-index: 0;
   transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
 .closeButton {
@@ -105,6 +107,14 @@
 
 .iconWrapper[data-status="in_progress"] {
   color: #c4c4c4;
+}
+
+.image {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
 }
 
 .title {
@@ -184,6 +194,51 @@
 
 .dateValue {
   font-weight: 400;
+}
+
+.adminControls {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  z-index: 2;
+  position: relative;
+}
+
+.adminField {}
+
+.adminActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adminButton {
+  height: 40px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.adminButtonSave {
+  background-color: #56ccf2;
+}
+
+.adminButtonSave:hover {
+  background-color: #0095cc;
+}
+
+.adminButtonReset {
+  border-color: #56ccf2;
+  color: #056;
+}
+
+.adminIconDelete {
+  color: #e53935;
+}
+
+.adminIconDelete:hover {
+  color: #c62828;
 }
 
 @keyframes scaleIn {

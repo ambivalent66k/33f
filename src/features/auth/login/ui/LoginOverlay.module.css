@@ -1,0 +1,166 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ECF2F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1300;
+}
+
+.modal {
+  max-width: 520px;
+  width: 94%;
+  border: none;
+  border-radius: 0;
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #ECF2F9;
+  box-shadow: none;
+  position: relative;
+}
+
+.logo {
+  width: 110px;
+  height: 48px;
+  object-fit: contain;
+  margin: 0 0 46px 0;
+  display: block;
+  align-self: flex-start;
+}
+
+.title {
+  margin: 0 0 16px 0;
+  text-align: center;
+  color: var(--color-dark-blue);
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.error {
+  color: #d32f2f;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.modal :global(.MuiTextField-root) {
+  width: 100%;
+}
+
+.modal :global(.MuiOutlinedInput-root) {
+  background-color: #ffffff;
+  border-radius: 8px;
+  height: 48px;
+}
+
+.modal :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: #d9e1ec;
+}
+
+.modal :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: #00aae6;
+}
+
+.modal :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: #00aae6;
+  box-shadow: 0 0 0 3px rgba(0, 170, 230, 0.15);
+}
+
+.modal :global(.MuiInputBase-input) {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.17px;
+  font-weight: 400;
+  padding: 12px 16px;
+}
+
+.modal :global(.MuiInputLabel-outlined) {
+  transform: translate(16px, 12px) scale(1);
+}
+
+.modal :global(.MuiInputLabel-outlined.MuiInputLabel-shrink) {
+  transform: translate(14px, -6px) scale(0.75);
+}
+
+.actions :global(.MuiButton-root) {
+  text-transform: none;
+  font-weight: 500;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.17px;
+}
+
+.actions :global(.MuiButton-contained) {
+  background: #2F80ED;
+}
+
+.actions :global(.MuiButton-contained:hover) {
+  background: #2a73d6;
+}
+
+.actions :global(.MuiButton-root.Mui-disabled) {
+  opacity: 1;
+}
+
+.forgot {
+  display: inline-block;
+  align-self: center;
+  color: #2F80ED;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.17px;
+  font-weight: 500;
+}
+
+.actions :global(.MuiButton-contained.Mui-disabled) {
+  background: #2F80ED;
+  color: #ffffff;
+}
+
+.modal :global(input:-webkit-autofill),
+.modal :global(input:-webkit-autofill:hover),
+.modal :global(input:-webkit-autofill:focus),
+.modal :global(input:-webkit-autofill:active),
+.modal :global(textarea:-webkit-autofill),
+.modal :global(textarea:-webkit-autofill:hover),
+.modal :global(textarea:-webkit-autofill:focus),
+.modal :global(textarea:-webkit-autofill:active),
+.modal :global(select:-webkit-autofill),
+.modal :global(select:-webkit-autofill:hover),
+.modal :global(select:-webkit-autofill:focus),
+.modal :global(select:-webkit-autofill:active) {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+  box-shadow: 0 0 0px 1000px #ffffff inset;
+  -webkit-text-fill-color: inherit;
+  caret-color: inherit;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

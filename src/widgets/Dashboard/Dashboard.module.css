@@ -1,0 +1,60 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  padding-top: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.card {
+  grid-column: span 6;
+  border: 1px solid #e0e0e0;
+  border-top: 4px solid #2F80ED;
+  border-radius: 8px;
+  background-color: #ffffff;
+  padding: 20px;
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-column: span 6;
+  }
+}
+
+.cardTitle {
+  font-size: 18px;
+  color: #02162C;
+  margin-bottom: 8px;
+}
+
+.cardValue {
+  font-size: 36px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.error {
+  color: #d32f2f;
+  padding: 16px;
+}
+
+.loading {
+  padding: 16px;
+  color: #666;
+}
+
+

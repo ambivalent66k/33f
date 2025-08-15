@@ -1,9 +1,11 @@
 import { api } from "@shared/api/api";
 import { AchievementProgress, ProgressRequest } from "@shared/api/types";
 
-export const getAchievementsProgress = () =>
+export const getAchievementProgress = (userId: number, achievementId: number) =>
   api
-    .get<AchievementProgress>("/achievements/progress")
+    .get<AchievementProgress>("/achievements/progress", {
+      params: { userId, achievementId },
+    })
     .then((res) => res.data);
 
 export const updateAchievementsProgress = (data: ProgressRequest) =>
@@ -16,5 +18,5 @@ export const createAchievementsProgress = (data: ProgressRequest) =>
     .post<AchievementProgress>("/achievements/progress", data)
     .then((res) => res.data);
 
-export const deleteAchievementsProgress = () =>
-  api.delete("/achievements/progress");
+export const deleteAchievementsProgress = (userId: number, achievementId: number) =>
+  api.delete("/achievements/progress", { params: { userId, achievementId } });

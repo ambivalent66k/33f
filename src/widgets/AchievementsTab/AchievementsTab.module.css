@@ -7,7 +7,7 @@
   max-width: 1200px;
   margin: 0 auto;
   overflow-y: auto;
-  max-height: 150vh; /* костыль */
+  max-height: 150vh;
 }
 
 .categories {
@@ -28,6 +28,11 @@
   margin-bottom: 16px;
   font-size: 22px;
   font-weight: 600;
+}
+
+.categoryDescription {
+  margin-top: -8px;
+  color: #666;
 }
 
 .achievements {
