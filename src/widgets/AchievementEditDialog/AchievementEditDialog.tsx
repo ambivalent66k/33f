@@ -52,6 +52,10 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
       getAllGroups()
     ])
       .then(function ([ach, groupsData]) {
+        console.log('AchievementEditDialog useEffect - achievement:', ach);
+        console.log('AchievementEditDialog useEffect - groups:', groupsData);
+        console.log('AchievementEditDialog useEffect - achievement groups:', ach.groups);
+        
         setGroups(groupsData);
         setCurrentPhotoUrl(ach.photoUrl);
         
@@ -65,16 +69,38 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
           setDisplayPhotoUrl(undefined);
         }
         
-        setFormData({
+        const groupIds = (ach.groups || []).map(function (g) { return g.id; });
+        console.log('AchievementEditDialog useEffect - extracted groupIds:', groupIds);
+        
+        // Извлекаем photoName из ach.photoUrl
+        let photoName: string | undefined;
+        if (ach.photoUrl) {
+          // Если это полный URL, извлекаем имя файла
+          if (ach.photoUrl.includes('/')) {
+            const urlWithoutParams = ach.photoUrl.split('?')[0].split('#')[0];
+            photoName = urlWithoutParams.split('/').pop() || undefined;
+          } else {
+            photoName = ach.photoUrl;
+          }
+        }
+        
+        console.log('AchievementEditDialog useEffect - extracted photoName:', photoName);
+        
+        const newFormData = {
           title: ach.title,
           description: ach.description,
           locked: !!ach.locked,
           requiredProgress: ach.requiredProgress,
-          groupIds: (ach.groups || []).map(function (g) { return g.id; })
-        });
+          groupIds: groupIds,
+          photoName: photoName
+        };
+        
+        console.log('AchievementEditDialog useEffect - new formData:', newFormData);
+        setFormData(newFormData);
         
       })
       .catch(function (e: any) {
+        console.error('AchievementEditDialog useEffect error:', e);
         var serverMessage = e && e.response && e.response.data && e.response.data.message ? e.response.data.message : null;
         var msg = serverMessage || (e && e.message) || 'Не удалось загрузить данные ачивки';
         setError(msg);
@@ -95,7 +121,12 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
   };
 
   const handleGroupChange = (event: any) => {
-    setFormData(function (prev) { return { ...prev, groupIds: event.target.value as number[] }; });
+    console.log('AchievementEditDialog handleGroupChange - event.target.value:', event.target.value);
+    setFormData(function (prev) { 
+      const newData = { ...prev, groupIds: event.target.value as number[] };
+      console.log('AchievementEditDialog handleGroupChange - new formData:', newData);
+      return newData;
+    });
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -112,6 +143,19 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
       setError('Пожалуйста, выберите хотя бы одну группу');
       return;
     }
+    
+    // Дополнительная проверка групп
+    if (!Array.isArray(formData.groupIds) || formData.groupIds.some(id => typeof id !== 'number' || id <= 0)) {
+      setError('Некорректные данные групп');
+      return;
+    }
+    
+    // Проверка requiredProgress
+    if (typeof formData.requiredProgress !== 'number' || formData.requiredProgress < 0) {
+      setError('Некорректное значение требуемого прогресса');
+      return;
+    }
+    
     setSaving(true);
     setError(null);
     try {
@@ -126,12 +170,29 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
         const imageResponse = await uploadImage(selectedFile);
         payload = { ...formData, photoName: imageResponse.photoName };
       } else {
-        payload = { ...formData } as any;
+        // Если файл не выбран, используем photoName из formData
+        payload = { ...formData };
       }
+      
+      console.log('AchievementEditDialog handleSave - formData:', formData);
+      console.log('AchievementEditDialog handleSave - payload:', payload);
+      console.log('AchievementEditDialog handleSave - groupIds:', payload.groupIds);
+      console.log('AchievementEditDialog handleSave - groupIds type:', typeof payload.groupIds);
+      console.log('AchievementEditDialog handleSave - groupIds isArray:', Array.isArray(payload.groupIds));
+      console.log('AchievementEditDialog handleSave - photoName:', payload.photoName);
+      
+      // Проверяем, что у нас есть photoName
+      if (!payload.photoName) {
+        setError('Не удалось определить имя файла изображения');
+        setSaving(false);
+        return;
+      }
+      
       await updateAchievement(achievementId, payload);
       onUpdated && onUpdated();
       onClose();
     } catch (e: any) {
+      console.error('AchievementEditDialog handleSave error:', e);
       const msg = (e && e.response && e.response.data && e.response.data.message) || e.message || 'Не удалось сохранить изменения';
       setError(msg);
     } finally {

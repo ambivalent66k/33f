@@ -7,7 +7,7 @@ import { getMe, getUserAchievements } from "@app/providers/userProvider";
 import { getAchievementProgress } from "@app/providers/avhievementsProgressProvider";
 import { AdminPanelButton } from "@widgets/AdminPanelButton";
 import { getImageUrl } from "@app/providers/imagesProvider";
-import { usePermissions } from "@shared/lib/hooks/usePermissions";
+import { usePermissions, useModalScrollLock } from "@shared/lib/hooks";
 import { getAchievement } from "@app/providers/achievementsProvider";
 import styles from "./AchievementsTab.module.css";
 
@@ -70,6 +70,7 @@ export const AchievementsTab = () => {
             obtainedDate: isCompleted ? new Date().toISOString() : null,
             requiredProgress: required,
             currentValue: (current === null ? null : current),
+            locked: ach.locked,
           };
           var groupsInfo = Array.isArray(ach.groups) && ach.groups.length > 0
             ? ach.groups.map(function (g: any) { return { title: g.title, description: g.description }; })
@@ -100,13 +101,8 @@ export const AchievementsTab = () => {
       .then(function () { setIsLoading(false); });
   };
 
-  useEffect(() => {
-    if (selectedAchievement) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-  }, [selectedAchievement]);
+  // Используем хук для предотвращения сдвига контента при открытии модального окна
+  useModalScrollLock(!!selectedAchievement);
 
   useEffect(() => {
     loadUserAchievements();

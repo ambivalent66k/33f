@@ -190,6 +190,7 @@ export interface UiAchievement {
   obtainedDate: string | null;
   requiredProgress: number;
   currentValue: number | null;
+  locked?: boolean;
 }
 
 export interface UiCategory {

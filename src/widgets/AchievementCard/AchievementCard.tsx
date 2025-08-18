@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import LockIcon from "@mui/icons-material/Lock";
 import styles from "./AchievementCard.module.css";
 
 
 export const AchievementCard = ({ achievement, onClick }: { achievement: any; onClick: () => void }) => {
-  const { name, progress, status, photoUrl } = achievement;
+  const { name, progress, status, photoUrl, locked } = achievement;
 
   const [imgSrc, setImgSrc] = useState<string | null>(null);
   const [imgError, setImgError] = useState(false);
@@ -23,9 +24,11 @@ export const AchievementCard = ({ achievement, onClick }: { achievement: any; on
   };
 
   return (
-    <div className={styles.card} data-status={status} onClick={onClick}>
-      <div className={styles.iconWrapper} data-status={status}>
-        {imgSrc && !imgError ? (
+    <div className={styles.card} data-status={locked ? "locked" : status} onClick={onClick}>
+      <div className={styles.iconWrapper} data-status={locked ? "locked" : status}>
+        {locked ? (
+          <LockIcon fontSize="inherit" />
+        ) : imgSrc && !imgError ? (
           <img 
             src={imgSrc} 
             alt={name} 

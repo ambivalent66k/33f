@@ -133,7 +133,9 @@ export const AddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
       } catch {}
 
       handleClose();
-      onAchievementCreated?.({ achievement: createdAchievement || newAchievement, initialProgressValue: 0 });
+      // Для заблокированных ачивок устанавливаем начальный прогресс как 100%
+      const initialProgressValue = formData.locked ? formData.requiredProgress : 0;
+      onAchievementCreated?.({ achievement: createdAchievement || newAchievement, initialProgressValue });
       
     } catch (err: any) {
       const errorMessage = err?.response?.data?.message || err?.message || 'Произошла ошибка при создании ачивки';

@@ -50,7 +50,13 @@ export const updateAchievement = (id: number, data: AchievementRequest) => {
     requiredProgress: data.requiredProgress,
     groupIds: data.groupIds,
   };
+  
+  console.log('updateAchievement payload:', payload);
+  console.log('updateAchievement data:', data);
+  console.log('updateAchievement groupIds:', data.groupIds);
+  
   return api.put<any>(`/achievements/${id}`, payload).then((res) => {
+    console.log('updateAchievement response:', res.data);
     const dto = res.data as any;
     return {
       id: dto.id,
@@ -61,6 +67,11 @@ export const updateAchievement = (id: number, data: AchievementRequest) => {
       groups: Array.isArray(dto.groups) ? dto.groups : [],
       locked: typeof dto.isLocked === "boolean" ? dto.isLocked : dto.locked,
     };
+  }).catch((error) => {
+    console.error('updateAchievement error:', error);
+    console.error('updateAchievement error response:', error.response);
+    console.error('updateAchievement error data:', error.response?.data);
+    throw error;
   });
 };
 

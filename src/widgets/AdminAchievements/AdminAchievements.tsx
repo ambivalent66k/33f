@@ -384,25 +384,26 @@ export const AdminAchievements = () => {
           onUpdated={handleEditSuccess}
         />
       )}
-             {previewAchievement && (
-         <AchievementsModal
-            achievement={{
-              id: String(previewAchievement.id),
-              name: previewAchievement.title,
-              status: previewAchievement.locked ? 'not_earned' : 'in_progress',
-              progress: 0,
-              icon: '',
-              description: previewAchievement.description,
-              obtainedDate: null,
-              photoUrl: previewAchievement.photoUrl,
-              requiredProgress: previewAchievement.requiredProgress,
-              currentValue: 0,
-            }}
-            onClose={() => setPreviewAchievement(null)}
-            onChanged={() => null}
-            disableAdminControls
-          />
-        )}
+                                                     {previewAchievement && (
+           <AchievementsModal
+              achievement={{
+                id: String(previewAchievement.id),
+                name: previewAchievement.title,
+                status: 'earned',
+                progress: 100,
+                icon: '',
+                description: previewAchievement.description,
+                obtainedDate: new Date().toISOString(),
+                photoUrl: previewAchievement.photoUrl,
+                requiredProgress: previewAchievement.requiredProgress,
+                currentValue: previewAchievement.requiredProgress,
+                locked: previewAchievement.locked,
+              }}
+              onClose={() => setPreviewAchievement(null)}
+              onChanged={() => null}
+              disableAdminControls={true}
+            />
+          )}
     </Box>
   );
 };

@@ -7,6 +7,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import LockIcon from "@mui/icons-material/Lock";
 
 import { AchievementEditDialog } from "@widgets/AchievementEditDialog/AchievementEditDialog";
 import { usePermissions } from "@shared/lib/hooks/usePermissions";
@@ -15,8 +16,8 @@ import styles from "./AchievementsModal.module.css";
 export const AchievementsModal = ({ achievement, onClose, onChanged, disableAdminControls = false }: { achievement: any; onClose: () => void; onChanged: (payload: any) => void; disableAdminControls?: boolean }) => {
   if (!achievement) return null;
 
-  const { canEditAchievement, canDeleteAchievement, canUpdateBalance } = usePermissions();
-  const { name, progress, status, description, obtainedDate, requiredProgress, currentValue, photoUrl } =
+  const { canEditAchievement, canDeleteAchievement, canUpdateBalance, isAdmin } = usePermissions();
+  const { name, progress, status, description, obtainedDate, requiredProgress, currentValue, photoUrl, locked } =
     achievement as any;
   
   const [imgSrc, setImgSrc] = useState<string | null>(null);
@@ -67,7 +68,7 @@ export const AchievementsModal = ({ achievement, onClose, onChanged, disableAdmi
     <div className={styles.overlay} onClick={onClose}>
       <div
         className={styles.modal}
-        data-status={status}
+        data-status={locked && !isAdmin ? "locked" : status}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-labelledby="modal-title"
@@ -80,8 +81,10 @@ export const AchievementsModal = ({ achievement, onClose, onChanged, disableAdmi
           <CloseIcon fontSize="inherit" />
         </button>
 
-        <div className={styles.iconWrapper} data-status={status}>
-          {imgSrc && !imgError ? (
+        <div className={styles.iconWrapper} data-status={locked && !isAdmin ? "locked" : status}>
+          {locked && !isAdmin ? (
+            <LockIcon fontSize="inherit" />
+          ) : imgSrc && !imgError ? (
             <img
               src={imgSrc}
               alt={name}
@@ -98,7 +101,9 @@ export const AchievementsModal = ({ achievement, onClose, onChanged, disableAdmi
           {name}
         </h2>
 
-        <p className={styles.description}>{description}</p>
+        <p className={styles.description}>
+          {locked && !isAdmin ? "Секретно" : description}
+        </p>
 
         <div className={styles.progressSection}>
           <div className={styles.progressBarWrapper}>
