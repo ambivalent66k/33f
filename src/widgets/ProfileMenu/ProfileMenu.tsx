@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Tabs, Tab, Box, Typography } from "@mui/material";
 import styles from "./ProfileMenu.module.css";
 import { AchievementsTab } from "@widgets/AchievementsTab/AchievementsTab";
+import { useSelector } from "react-redux";
+import { RootState } from "@shared/types";
 import { Padding } from "@mui/icons-material";
 
 const tabLabels = [
@@ -12,7 +14,7 @@ const tabLabels = [
   "Достижения",
 ];
 
-function TabPanel({ children, value, index }) {
+function TabPanel({ children, value, index }: { children: React.ReactNode; value: number; index: number }) {
   return (
     <div role="tabpanel" hidden={value !== index} className={styles.tabPanel}>
       {value === index && <Typography component="div">{children}</Typography>}
@@ -20,10 +22,11 @@ function TabPanel({ children, value, index }) {
   );
 }
 
-export default function ProfileMenu() {
+export function ProfileMenu() {
+  const user = useSelector((state: RootState) => state.user.profile);
   const [activeTab, setActiveTab] = useState(4);
 
-  const handleChange = (_event, newValue) => {
+  const handleChange = (_event: any, newValue: number) => {
     setActiveTab(newValue);
   };
 
@@ -48,7 +51,34 @@ export default function ProfileMenu() {
       </Tabs>
 
       <TabPanel value={activeTab} index={0}>
-        Здесь будет информация о профиле
+        {user ? (
+          <div className={styles.profileTab}>
+            <div className={styles.profileRow}>
+              <strong>ФИО</strong>
+              <span>{`${user.lastName} ${user.firstName} ${user.patronymic}`}</span>
+            </div>
+            <div className={styles.profileRow}>
+              <strong>Email</strong>
+              <span>{user.email}</span>
+            </div>
+            <div className={styles.profileRow}>
+              <strong>Должность</strong>
+              <span>{user.position}</span>
+            </div>
+            <div className={styles.profileRow}>
+              <strong>Отдел</strong>
+              <span>{user.department}</span>
+            </div>
+            {user.role === 'ROLE_ADMIN' && (
+              <div className={styles.profileRow}>
+                <strong>Role</strong>
+                <span>Admin</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          "Нет данных пользователя"
+        )}
       </TabPanel>
       <TabPanel value={activeTab} index={1}>
         Лента активности

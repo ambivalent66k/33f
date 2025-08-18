@@ -5,7 +5,7 @@ export const Header = () => {
   return (
     <header className={styles.header}>
       <div className={styles.logo}>
-        <img src="../public/assets/logo.png" alt="T1 logo" />
+        <img src="/assets/logo.png" alt="T1 logo" />
       </div>
 
       <div className={styles.searchWrapper}>

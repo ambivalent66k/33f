@@ -11,6 +11,21 @@
   padding-bottom: 0;
 }
 
+.profileTab {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.profileRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px;
+}
+
 .container .tab {
   font-weight: 500;
   text-transform: none;

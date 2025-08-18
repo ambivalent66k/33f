@@ -1,10 +1,10 @@
 .addButton {
   margin: 0;
-  height: 56px;
-  font-weight: 600;
+  height: 40px;
+  font-weight: 500;
   text-transform: none;
   font-size: 16px;
-  background-color: #56ccf2;
+  background-color: #2F80ED;
 }
 
 .addButton:hover {

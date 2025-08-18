@@ -1,0 +1,211 @@
+.container {
+  padding: 24px;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #00AAE6 0%, #56CCF2 100%);
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0, 170, 230, 0.15);
+}
+
+.headerTitle {
+  color: white !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tableContainer {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+}
+
+.table {
+  border-collapse: collapse;
+}
+
+.tableHead {
+  background: #56CCF2;
+}
+
+.tableHeadCell {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #56CCF2 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+  padding: 14px 12px !important;
+}
+
+.tableRow {
+  transition: background 0.15s ease;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tableRow:hover {
+  background: #F9FAFB;
+}
+
+.tableCell {
+  padding: 14px 12px !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  border-right: 1px solid #E5E7EB !important;
+  color: #111827 !important;
+}
+
+.statusCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusBadge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.statusLocked {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+.statusAvailable {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.actionsCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionButton {
+  transition: background 0.15s ease !important;
+  border-radius: 8px !important;
+  color: #374151 !important;
+  margin-right: 8px !important;
+}
+
+.actionButton:hover {
+  background: #F3F4F6 !important;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  background: #ffffff;
+  min-height: 400px;
+}
+
+.loadingSpinner {
+  color: #6B7280 !important;
+}
+
+.errorAlert {
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+  border-radius: 8px !important;
+  margin-bottom: 16px !important;
+  border: 1px solid #FCA5A5 !important;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+}
+
+.emptyStateIcon {
+  font-size: 64px !important;
+  color: #E5E7EB !important;
+  margin-bottom: 16px !important;
+}
+
+.descriptionCell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.groupsCell {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressCell {
+  font-weight: 600;
+  color: #111827 !important;
+  text-align: center;
+}
+
+.idCell {
+  font-weight: 700;
+  color: #111827 !important;
+  font-family: 'Courier New', monospace;
+}
+
+.filtersBar {
+  display: none;
+}
+
+.tableRowClickable {
+  cursor: pointer;
+}
+
+.headerBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.editIcon {
+  color: #2F80ED !important;
+}
+
+.deleteIcon {
+  color: #EF4444 !important;
+}
+
+/* Grouped view styles */
+.groupSection {
+  margin-top: 20px;
+  margin-bottom: 24px;
+  padding-top: 12px;
+  border-top: 2px solid #E5E7EB;
+}
+
+.groupTitle {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+  color: #111827 !important;
+}
+
+.groupDescription {
+  margin-top: -4px !important;
+  margin-bottom: 12px !important;
+  color: #6B7280 !important;
+}

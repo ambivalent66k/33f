@@ -1,0 +1,149 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.sideMenu {
+  width: 280px;
+  background-color: var(--color-light-gray);
+  border-right: 1px solid #e0e0e0;
+  padding-top: 50px;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 24px;
+  background-color: var(--color-light-gray);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Контейнер для вкладок */
+.tabsContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tabContent {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  position: relative;
+}
+
+/* Стили для кнопок админ панели */
+.adminButton {
+  background-color: #2F80ED !important;
+  color: white !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  min-width: 120px !important;
+}
+
+.adminButton:hover {
+  background-color: #2a72d4 !important;
+  color: white !important;
+}
+
+.adminButton:disabled {
+  background-color: #bdbdbd !important;
+  color: #757575 !important;
+}
+
+/* Стили для кнопок редактирования */
+.editButton {
+  background-color: #ff9800 !important;
+  color: white !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  min-width: 120px !important;
+}
+
+.editButton:hover {
+  background-color: #f57c00 !important;
+  color: white !important;
+}
+
+.editButton:disabled {
+  background-color: #bdbdbd !important;
+  color: #757575 !important;
+}
+
+/* Стили для кнопок удаления */
+.deleteButton {
+  background-color: #f44336 !important;
+  color: white !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  min-width: 120px !important;
+}
+
+.deleteButton:hover {
+  background-color: #d32f2f !important;
+  color: white !important;
+}
+
+.deleteButton:disabled {
+  background-color: #bdbdbd !important;
+  color: #757575 !important;
+}
+
+/* Стили для кнопок отмены */
+.cancelButton {
+  background-color: #757575 !important;
+  color: white !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  min-width: 120px !important;
+}
+
+.cancelButton:hover {
+  background-color: #616161 !important;
+  color: white !important;
+}
+
+.cancelButton:disabled {
+  background-color: #bdbdbd !important;
+  color: #757575 !important;
+}
+
+/* Стили для IconButton (кнопки редактирования и удаления в таблицах) */
+.actionIconButton {
+  color: #757575 !important;
+  transition: color 0.2s ease !important;
+}
+
+.actionIconButton:hover {
+  background-color: rgba(255, 152, 0, 0.1) !important;
+  color: #ff9800 !important;
+}
+
+.deleteIconButton {
+  color: #757575 !important;
+  transition: color 0.2s ease !important;
+}
+
+.deleteIconButton:hover {
+  background-color: rgba(244, 67, 54, 0.1) !important;
+  color: #f44336 !important;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -19,29 +19,25 @@ import {
 } from '@mui/material';
 import { getAchievement, updateAchievement } from '@app/providers/achievementsProvider';
 import { getAllGroups } from '@app/providers/groupProvider';
-import { uploadImage } from '@app/providers/imagesProvider';
-import { AchievementRequest, Group } from '@shared/api/types';
+import { uploadImage, getImageUrl } from '@app/providers/imagesProvider';
+import { AchievementRequest, Group, AchievementEditDialogProps } from '@shared/types';
+import { usePermissions } from '@shared/lib/hooks/usePermissions';
 import styles from './AchievementEditDialog.module.css';
+import adminStyles from '../../pages/AdminPage/AdminPage.module.css';
 
-type Props = {
-  open: boolean;
-  achievementId: number;
-  onClose: () => void;
-  onUpdated?: () => void;
-};
-
-export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated }: Props) => {
+export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated }: AchievementEditDialogProps) => {
+  const { canEditAchievement } = usePermissions();
   const [loading, setLoading] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [groups, setGroups] = useState<Group[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [currentPhotoUrl, setCurrentPhotoUrl] = useState<string | undefined>(undefined);
+  const [displayPhotoUrl, setDisplayPhotoUrl] = useState<string | undefined>(undefined);
 
   const [formData, setFormData] = useState<AchievementRequest>({
     title: '',
     description: '',
-    photoName: '',
     locked: false,
     requiredProgress: 1,
     groupIds: []
@@ -58,14 +54,25 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
       .then(function ([ach, groupsData]) {
         setGroups(groupsData);
         setCurrentPhotoUrl(ach.photoUrl);
+        
+        if (ach.photoUrl) {
+          if (ach.photoUrl.startsWith('http://') || ach.photoUrl.startsWith('https://')) {
+            setDisplayPhotoUrl(ach.photoUrl);
+          } else {
+            setDisplayPhotoUrl(getImageUrl(ach.photoUrl));
+          }
+        } else {
+          setDisplayPhotoUrl(undefined);
+        }
+        
         setFormData({
           title: ach.title,
           description: ach.description,
-          photoName: '',
           locked: !!ach.locked,
           requiredProgress: ach.requiredProgress,
           groupIds: (ach.groups || []).map(function (g) { return g.id; })
         });
+        
       })
       .catch(function (e: any) {
         var serverMessage = e && e.response && e.response.data && e.response.data.message ? e.response.data.message : null;
@@ -108,12 +115,19 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
     setSaving(true);
     setError(null);
     try {
-      let photoName = '';
+      if (!selectedFile && !currentPhotoUrl) {
+        setError('Добавьте изображение (файл jpg/jpeg)');
+        setSaving(false);
+        return;
+      }
+
+      let payload: AchievementRequest;
       if (selectedFile) {
         const imageResponse = await uploadImage(selectedFile);
-        photoName = imageResponse.photoName;
+        payload = { ...formData, photoName: imageResponse.photoName };
+      } else {
+        payload = { ...formData } as any;
       }
-      const payload: AchievementRequest = { ...formData, photoName };
       await updateAchievement(achievementId, payload);
       onUpdated && onUpdated();
       onClose();
@@ -124,6 +138,10 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
       setSaving(false);
     }
   };
+
+  if (!canEditAchievement) {
+    return null;
+  }
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
@@ -190,10 +208,10 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
             </FormControl>
 
             <Box sx={{ mt: 2 }}>
-              {currentPhotoUrl && (
+              {displayPhotoUrl && (
                 <Box sx={{ mb: 1 }}>
                   <Typography variant="caption" display="block">Текущее изображение</Typography>
-                  <img src={currentPhotoUrl} alt="achievement" style={{ maxWidth: '100%', borderRadius: 4 }} />
+                  <img src={displayPhotoUrl} alt="achievement" style={{ maxWidth: '100%', borderRadius: 4 }} />
                 </Box>
               )}
               <input
@@ -229,10 +247,10 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
         )}
       </DialogContent>
       <DialogActions className={styles.dialogActions}>
-        <Button onClick={handleSave} variant="contained" disabled={saving || loading} startIcon={saving ? <CircularProgress size={20} /> : null} className={styles.saveButton}>
+        <Button onClick={handleSave} variant="contained" disabled={saving || loading} startIcon={saving ? <CircularProgress size={20} /> : null} className={adminStyles.adminButton}>
           {saving ? 'Сохранение...' : 'Сохранить'}
         </Button>
-        <Button onClick={onClose} disabled={saving} className={styles.cancelButton}>Отмена</Button>
+        <Button onClick={onClose} disabled={saving} className={adminStyles.cancelButton}>Отмена</Button>
       </DialogActions>
     </Dialog>
   );

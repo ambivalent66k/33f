@@ -10,8 +10,8 @@
       "@entities/*": ["entities/*"],
       "@shared/*": ["shared/*"]
     },
-    "target": "ES5",       // оставляем ES5
-    "lib": ["DOM", "ES2017"],  // добавляем ES2017 для Promise/async
+    "target": "ES2019",       // обновляем до ES2019 для flatMap
+    "lib": ["DOM", "ES2019"],  // обновляем до ES2019
     "module": "ESNext",
     "moduleResolution": "Node",
     "esModuleInterop": true,

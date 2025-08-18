@@ -5,11 +5,14 @@ function normalizeBaseUrl(raw?: string): string {
   if (!raw || typeof raw !== "string") return defaultPath;
   try {
     const isAbsolute = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw);
-    const parsed = isAbsolute ? new URL(raw) : new URL(raw, "http://placeholder");
-    const hasPath = parsed.pathname && parsed.pathname !== "/";
-    const origin = isAbsolute ? `${parsed.protocol}//${parsed.host}` : "";
-    const path = hasPath ? parsed.pathname.replace(/\/$/, "") : defaultPath;
-    return (origin + path) || defaultPath;
+    if (isAbsolute) {
+      const parsed = new URL(raw);
+      const hasPath = parsed.pathname && parsed.pathname !== "/";
+      const path = hasPath ? parsed.pathname.replace(/\/$/, "") : defaultPath;
+      return `${parsed.protocol}//${parsed.host}${path}`;
+    } else {
+      return raw.startsWith("/") ? raw : `/${raw}`;
+    }
   } catch {
     return raw || defaultPath;
   }
@@ -38,7 +41,21 @@ let isRefreshing = false;
 let refreshPromise: any = null;
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (response.data && typeof response.data === 'object' && !Array.isArray(response.data)) {
+      const isPaginated = response.data.content !== undefined && 
+                         (response.data.total !== undefined || response.data.last !== undefined);
+      
+      if (!isPaginated) {
+        if (response.data.content && Array.isArray(response.data.content)) {
+          response.data = response.data.content;
+        } else if (response.data.achievements && Array.isArray(response.data.achievements)) {
+          response.data = response.data.achievements;
+        }
+      }
+    }
+    return response;
+  },
   async (error) => {
     const originalRequest = error.config;
 

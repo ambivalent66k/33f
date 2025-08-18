@@ -1,10 +1,10 @@
-import { Achievement, AchievementCategory } from '@entities/achievement/model/types';
+import { EntityAchievement, AchievementCategory } from '@shared/types';
 
 export const sortAchievements = (
-  achievements: Achievement[],
+  achievements: EntityAchievement[],
   field: 'name' | 'progress' | 'obtainedDate',
   direction: 'asc' | 'desc'
-): Achievement[] => {
+): EntityAchievement[] => {
   return [...achievements].sort((a, b) => {
     let aValue: any;
     let bValue: any;
@@ -90,7 +90,7 @@ export const getCategoryStats = (category: AchievementCategory) => {
   };
 };
 
-export const getStatusColor = (status: Achievement['status']) => {
+export const getStatusColor = (status: EntityAchievement['status']) => {
   switch (status) {
     case 'earned':
       return '#4caf50';
@@ -103,7 +103,7 @@ export const getStatusColor = (status: Achievement['status']) => {
   }
 };
 
-export const getStatusIcon = (status: Achievement['status']) => {
+export const getStatusIcon = (status: EntityAchievement['status']) => {
   switch (status) {
     case 'earned':
       return '✓';
@@ -131,11 +131,11 @@ export const formatDate = (dateString: string | null): string => {
   }
 };
 
-export const canEarnAchievement = (achievement: Achievement): boolean => {
+export const canEarnAchievement = (achievement: EntityAchievement): boolean => {
   return achievement.progress >= 100 && achievement.status !== 'earned';
 };
 
-export const getNextLevel = (achievement: Achievement): string | null => {
+export const getNextLevel = (achievement: EntityAchievement): string | null => {
   if (achievement.status === 'not_earned' && achievement.progress > 0) {
     return 'in_progress';
   }

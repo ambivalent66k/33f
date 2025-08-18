@@ -17,20 +17,18 @@ import {
   Alert,
   CircularProgress
 } from '@mui/material';
+import AddIcon from '@mui/icons-material/Add';
 import { createAchievement } from '@app/providers/achievementsProvider';
 import { getAllGroups } from '@app/providers/groupProvider';
 import { uploadImage } from '@app/providers/imagesProvider';
 import { getAchievement } from '@app/providers/achievementsProvider';
-import { AchievementRequest, Group } from '@shared/api/types';
-import { createAchievementsProgress } from '@app/providers/avhievementsProgressProvider';
-import { getMe } from '@app/providers/userProvider';
-import styles from './TestAddButton.module.css';
+import { AchievementRequest, Group, TestAddButtonProps } from '@shared/types';
+import { usePermissions } from '@shared/lib/hooks/usePermissions';
+import styles from './AddButton.module.css';
+import adminStyles from '../../pages/AdminPage/AdminPage.module.css';
 
-interface TestAddButtonProps {
-  onAchievementCreated?: (payload: any) => void;
-}
-
-export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
+export const AddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
+  const { canCreateAchievement } = usePermissions();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [groups, setGroups] = useState<Group[]>([]);
@@ -39,7 +37,6 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
   const [formData, setFormData] = useState<AchievementRequest>({
     title: '',
     description: '',
-    photoName: '',
     locked: false,
     requiredProgress: 1,
     groupIds: []
@@ -67,7 +64,6 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
     setFormData({
       title: '',
       description: '',
-      photoName: '',
       locked: false,
       requiredProgress: 1,
       groupIds: []
@@ -102,6 +98,8 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
     }
   };
 
+  
+
   const handleSubmit = async () => {
     if (!formData.title.trim() || !formData.description.trim()) {
       setError('Пожалуйста, заполните все обязательные поля');
@@ -118,28 +116,16 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
     
 
     try {
-      let photoName = '';
-      
-      if (selectedFile) {
-        const imageResponse = await uploadImage(selectedFile);
-        photoName = imageResponse.photoName;
+      if (!selectedFile) {
+        setError('Добавьте изображение (файл jpg/jpeg)');
+        setLoading(false);
+        return;
       }
 
-      const achievementData: AchievementRequest = {
-        ...formData,
-        photoName
-      };
+      const imageResponse = await uploadImage(selectedFile);
+      const achievementData: AchievementRequest = { ...formData, photoName: imageResponse.photoName };
 
       const newAchievement = await createAchievement(achievementData);
-      
-      try {
-        const me = await getMe();
-        await createAchievementsProgress({
-          progressValue: 0,
-          userId: me.id,
-          achievementId: Number(newAchievement.id)
-        });
-      } catch {}
 
       let createdAchievement: any = null;
       try {
@@ -157,13 +143,17 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
     }
   };
 
+  if (!canCreateAchievement) {
+    return null;
+  }
+
   return (
     <>
       <Button
         variant="contained"
-        color="primary"
         onClick={handleOpen}
-        className={styles.addButton}
+        className={adminStyles.adminButton}
+        startIcon={<AddIcon />}
       >
         Добавить ачивку
       </Button>
@@ -237,6 +227,7 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
                   {selectedFile ? selectedFile.name : 'Выбрать изображение'}
                 </Button>
               </label>
+              
               {selectedFile && (
                 <Typography variant="caption" display="block" sx={{ mt: 1 }}>
                   Выбрано: {selectedFile.name}
@@ -257,14 +248,15 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
           </Box>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose} disabled={loading}>
+          <Button onClick={handleClose} disabled={loading} className={adminStyles.cancelButton}>
             Отмена
           </Button>
           <Button
             onClick={handleSubmit}
             variant="contained"
             disabled={loading}
-            startIcon={loading ? <CircularProgress size={20} /> : null}
+            startIcon={loading ? <CircularProgress size={20} /> : <AddIcon />}
+            className={adminStyles.adminButton}
           >
             {loading ? 'Создание...' : 'Создать ачивку'}
           </Button>
@@ -274,4 +266,6 @@ export const TestAddButton = ({ onAchievementCreated }: TestAddButtonProps) => {
   );
 };
 
-export default TestAddButton;
+export default AddButton;
+
+

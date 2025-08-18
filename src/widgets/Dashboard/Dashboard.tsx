@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Dashboard.module.css";
 import { getAchievementsDashboard } from "@app/providers/dashBoardProvider";
-import { DashboardStats } from "@shared/api/types";
-
-type DashboardProps = {
-  initialData?: DashboardStats;
-};
+import { DashboardStats, DashboardProps } from "@shared/types";
 
 export const Dashboard = ({ initialData }: DashboardProps) => {
   const [data, setData] = useState<DashboardStats | null>(initialData || null);

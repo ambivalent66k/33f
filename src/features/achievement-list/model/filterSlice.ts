@@ -1,15 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-
-export interface AchievementFilter {
-  status?: 'earned' | 'in_progress' | 'not_earned';
-  category?: string;
-  search?: string;
-}
-
-interface FilterState {
-  filters: AchievementFilter;
-  availableCategories: string[];
-}
+import { AchievementFilter, FilterState } from '@shared/types';
 
 const initialState: FilterState = {
   filters: {},
@@ -53,6 +43,9 @@ const filterSlice = createSlice({
     },
   },
 });
+
+export const selectCurrentFilters = (state: any) => state.filters.filters;
+export const selectAvailableCategories = (state: any) => state.filters.availableCategories;
 
 export const {
   setStatusFilter,

@@ -4,7 +4,7 @@ import { ProfileSidebar } from "@widgets/ProfileSidebar/ProfileSidebar";
 import { AchievementsTab } from "@widgets/AchievementsTab/AchievementsTab";
 
 import styles from "./ProfilePage.module.css";
-import ProfileMenu from "@widgets/ProfileMenu/ProfileMenu";
+import { ProfileMenu } from "@widgets/ProfileMenu/ProfileMenu";
 
 export const ProfilePage = () => {
   return (

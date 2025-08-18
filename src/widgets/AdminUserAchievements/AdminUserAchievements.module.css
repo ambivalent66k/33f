@@ -1,0 +1,145 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: flex-start;
+}
+
+.tabs {
+  margin-left: auto;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.empty {
+  padding: 24px;
+}
+
+.error {
+  align-self: stretch;
+}
+
+.group {
+  padding: 16px;
+  max-width: 100%;
+}
+
+.groupTitle {
+  font-weight: 600 !important;
+}
+
+.groupDesc {
+  color: #6b7280 !important;
+  margin-bottom: 8px !important;
+}
+
+.th {
+  font-weight: 600 !important;
+}
+
+.td {
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.row {
+}
+
+.achDesc {
+  color: #6b7280 !important;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.progressWrap {
+  width: 160px;
+}
+
+.tableContainer {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+}
+
+.table {
+  border-collapse: collapse;
+}
+
+.tableFixed {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.tableHead {
+  background: #56CCF2;
+}
+
+.tableHeadCell {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #56CCF2 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+  padding: 14px 12px !important;
+  text-align: left !important;
+}
+
+.tableRow {
+  transition: background 0.15s ease;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tableRow:hover {
+  background: #F9FAFB;
+}
+
+.tableCell {
+  padding: 14px 12px !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  border-right: 1px solid #E5E7EB !important;
+  color: #111827 !important;
+}
+
+.colTitle {
+  width: 60%;
+}
+
+.colProgress {
+  width: 15%;
+}
+
+.colActions {
+  width: 25%;
+}
+
+.actionButton {
+  transition: background 0.15s ease !important;
+  border-radius: 8px !important;
+  color: #374151 !important;
+}
+
+.actionButton:hover {
+  background: #F3F4F6 !important;
+}
+
+.deleteIcon {
+  color: #EF4444 !important;
+}
+
+

@@ -1,13 +1,14 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Box, CircularProgress } from "@mui/material";
-import { getMe } from "@app/providers/userProvider";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@app/store";
+import { fetchUserFromServer } from "@entities/user/model/userSlice";
 import { LoginOverlay } from "@features/auth/login/ui/LoginOverlay";
+import { AuthGuardProps } from "@shared/types";
 
-type Props = {
-  children: ReactNode;
-};
-
-export const AuthGuard = ({ children }: Props) => {
+export const AuthGuard = ({ children }: AuthGuardProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { profile, loading, isAuthenticated } = useSelector((state: RootState) => state.user);
   const [state, setState] = useState<"checking" | "needLogin" | "ready">("checking");
 
   useEffect(() => {
@@ -16,15 +17,22 @@ export const AuthGuard = ({ children }: Props) => {
       setState("needLogin");
       return;
     }
+
+    if (profile && isAuthenticated) {
+      setState("ready");
+      return;
+    }
+
     setState("checking");
-    getMe()
-      .then(function () {
+    dispatch(fetchUserFromServer())
+      .unwrap()
+      .then(() => {
         setState("ready");
       })
-      .catch(function () {
+      .catch(() => {
         setState("needLogin");
       });
-  }, []);
+  }, [dispatch, profile, isAuthenticated]);
 
   if (state === "checking") {
     return (

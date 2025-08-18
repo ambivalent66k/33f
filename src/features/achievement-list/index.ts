@@ -23,6 +23,6 @@ export type {
   AchievementFilter,
   AchievementModalState,
   AchievementSortState,
-} from './model/filterSlice';
+} from '@shared/types';
 
 export { AchievementsList } from './ui/AchievementsList';

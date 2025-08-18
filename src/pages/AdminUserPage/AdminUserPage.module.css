@@ -1,0 +1,70 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  height: calc(100vh - 64px);
+}
+
+.sideMenu {
+  width: 250px;
+  border-right: 1px solid #e0e0e0;
+  flex-shrink: 0;
+  height: 100%;
+  background-color: #ecf2f9;
+  overflow-y: auto;
+  padding-top: 28px;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.userHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.avatar {
+  width: 72px !important;
+  height: 72px !important;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-weight: 600 !important;
+}
+
+.userInfo {
+  color: #6b7280 !important;
+}
+
+.userRole {
+  color: #2F80ED !important;
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+}
+
+.errorAlert {
+  margin: 12px 0;
+}
+
+

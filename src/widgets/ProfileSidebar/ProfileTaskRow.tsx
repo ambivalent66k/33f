@@ -1,11 +1,7 @@
 import { Typography, IconButton } from "@mui/material";
 import { ArrowForwardIos } from "@mui/icons-material";
+import { TaskRowProps } from "@shared/types";
 import styles from "./ProfileTaskRow.module.css";
-
-interface TaskRowProps {
-  title: string;
-  icon?: React.ReactNode;
-}
 
 export const TaskRow = ({ title, icon }: TaskRowProps) => (
   <div className={styles.taskRow}>

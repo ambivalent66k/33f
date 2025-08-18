@@ -24,8 +24,14 @@
   background-color: #ffffff;
 }
 
+.collapsed:hover {
+  border-color: #00AAE6;
+  box-shadow: 0 0 0 2px rgba(0, 170, 230, 0.1) inset;
+  background-color: #f8fdff;
+}
+
 .categoryTitle {
-  margin-bottom: 16px;
+  margin: 0;
   font-size: 22px;
   font-weight: 600;
 }
@@ -42,4 +48,29 @@
 .noAchievements {
   padding: 16px;
   color: #888;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 12px 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.categoryChevron {
+  display: inline-block;
+  width: 20px;
+  margin-right: 6px;
+  color: #00AAE6;
+}
+
+.categoryDescription {
+  margin-top: 4px;
+  color: #666;
+  font-size: 15px;
+  padding-left: 26px; /* align under title text, not under chevron */
 }

@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import { User } from '@shared/api/types';
+import { User, UserState } from '@shared/types';
+import { getMe } from '@app/providers/userProvider';
 
 export const fetchUserProfile = createAsyncThunk(
   'user/fetchProfile',
@@ -13,7 +14,16 @@ export const fetchUserProfile = createAsyncThunk(
       photoUrl: '/assets/avatar.jpg',
       department: 'IT отдел',
       position: 'Разработчик',
+      role: 'ROLE_ADMIN' as const,
     } as User;
+  }
+);
+
+export const fetchUserFromServer = createAsyncThunk(
+  'user/fetchFromServer',
+  async () => {
+    const user = await getMe();
+    return user;
   }
 );
 
@@ -24,12 +34,7 @@ export const updateUserProfile = createAsyncThunk(
   }
 );
 
-interface UserState {
-  profile: User | null;
-  loading: boolean;
-  error: string | null;
-  isAuthenticated: boolean;
-}
+
 
 const initialState: UserState = {
   profile: null,
@@ -56,6 +61,11 @@ const userSlice = createSlice({
     clearUserError: (state) => {
       state.error = null;
     },
+    setUser: (state, action: PayloadAction<User>) => {
+      state.profile = action.payload;
+      state.isAuthenticated = true;
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -77,6 +87,20 @@ const userSlice = createSlice({
         if (state.profile) {
           state.profile = { ...state.profile, ...action.payload };
         }
+      })
+      .addCase(fetchUserFromServer.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchUserFromServer.fulfilled, (state, action) => {
+        state.loading = false;
+        state.profile = action.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(fetchUserFromServer.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || 'Ошибка загрузки профиля';
+        state.isAuthenticated = false;
       });
   },
 });
@@ -86,6 +110,7 @@ export const {
   clearUser,
   setUserError,
   clearUserError,
+  setUser,
 } = userSlice.actions;
 
 export default userSlice.reducer;

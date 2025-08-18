@@ -1,0 +1,9 @@
+.adminPanelButton {
+  margin-left: 8px;
+  background-color: #2F80ED;
+  text-transform: capitalize;
+}
+
+.adminPanelButton:hover {
+  background-color: #2a72d4;
+}
