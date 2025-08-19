@@ -15,8 +15,9 @@ RUN npm ci --silent --legacy-peer-deps
 # Копируем все исходники
 COPY . .
 # Создаем .env файл для production
-ENV VITE_API_URL=/api/v1
-RUN echo "VITE_API_URL=/api/v1" > .env.production
+ARG VITE_API_URL=/api
+ENV VITE_API_URL=$VITE_API_URL
+RUN echo "VITE_API_URL=$VITE_API_URL" > .env.production
 # Собираем приложение
 RUN npm run build
 # Проверяем что собралось
