@@ -1,22 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-
-export interface AchievementModalState {
-  isOpen: boolean;
-  achievementId: string | null;
-}
-
-export interface AchievementSortState {
-  field: 'name' | 'progress' | 'obtainedDate' | 'category';
-  direction: 'asc' | 'desc';
-}
-
-interface UIState {
-  modal: AchievementModalState;
-  sort: AchievementSortState;
-  viewMode: 'grid' | 'list';
-  selectedAchievements: string[];
-  isLoading: boolean;
-}
+import { AchievementModalState, AchievementSortState, UIState } from '@shared/types';
 
 const initialState: UIState = {
   modal: {
@@ -81,6 +64,12 @@ const uiSlice = createSlice({
     },
   },
 });
+
+export const selectViewMode = (state: any) => state.ui.viewMode;
+export const selectSortState = (state: any) => state.ui.sort;
+export const selectModalState = (state: any) => state.ui.modal;
+export const selectSelectedAchievements = (state: any) => state.ui.selectedAchievements;
+export const selectIsLoading = (state: any) => state.ui.isLoading;
 
 export const {
   openModal,

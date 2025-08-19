@@ -6,7 +6,10 @@ export { Header } from './Header';
 export { ProfileMenu } from './ProfileMenu';
 export { ProfileSidebar } from './ProfileSidebar';
 export { SideMenu } from './SideMenu';
-export { TestAddButton } from './TestAddButton';
+export { AddButton } from './AddButton';
 
 export { Dashboard } from './Dashboard/Dashboard';
+export { AdminPanelButton } from './AdminPanelButton';
+export { AdminGroups } from './AdminGroups/AdminGroups';
+export { AdminUsers } from './AdminUsers/AdminUsers';
 

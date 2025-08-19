@@ -8,17 +8,46 @@
   border-radius: 16px;
 }
 
+.avatarWrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
 .profileBlock .avatar {
   width: 180px;
   height: 180px;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 16px;
+  margin: 0;
+}
+
+.avatarOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-weight: 500;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.avatarWrap:hover .avatarOverlay {
+  opacity: 1;
+}
+
+.fileInput {
+  display: none;
 }
 
 .profileBlock .profileName {
   font-weight: 600;
-  font-size: 24px;
+  font-size: 26px;
   color: #151515;
   margin-bottom: 8px;
   line-height: 1.2;
@@ -55,3 +84,5 @@
   height: 24px;
   color: #151515;
 }
+
+

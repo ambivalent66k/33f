@@ -1,5 +1,5 @@
 import styles from "./ProfileSidebar.module.css";
-import { ProfileInfo } from "./ProfileInfo";
+import { UserProfileInfo } from "@entities/user";
 import { Achievements } from "./ProfileAchievements";
 import { Certificates } from "./ProfileCertificates";
 import { TaskRow } from "./ProfileTaskRow";
@@ -8,7 +8,7 @@ import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined
 export const ProfileSidebar = () => {
   return (
     <div className={styles.sidebar}>
-      <ProfileInfo />
+      <UserProfileInfo />
       <Achievements />
       <Certificates />
       <TaskRow title="Мои задачи" />

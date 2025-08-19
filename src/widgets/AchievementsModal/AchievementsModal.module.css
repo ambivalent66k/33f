@@ -2,8 +2,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   background: rgba(2, 22, 44, 0.5);
   display: flex;
   align-items: center;
@@ -14,11 +14,11 @@
 }
 
 .modal {
-  max-width: 400px;
-  width: 90%;
+  width: 500px;
+  max-width: 90vw;
   border: 2px solid #d9e1ec;
   border-radius: 16px;
-  padding: 24px;
+  padding: 40px 32px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -29,6 +29,8 @@
   overflow: hidden;
   animation: scaleIn 0.3s ease;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* Ensure modal doesn't cause layout shift */
+  margin: auto;
 }
 
 .modal[data-status="earned"] {
@@ -91,9 +93,9 @@
 }
 
 .iconWrapper {
-  margin-bottom: 16px;
+  margin-bottom: 32px;
   color: #00aae6;
-  font-size: 96px;
+  font-size: 160px;
   line-height: 1;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
   z-index: 1;
@@ -109,19 +111,24 @@
   color: #c4c4c4;
 }
 
+.iconWrapper[data-status="locked"] {
+  color: #ff6b35;
+  filter: drop-shadow(0 4px 8px rgba(255, 107, 53, 0.3));
+}
+
 .image {
-  width: 96px;
-  height: 96px;
+  width: 160px;
+  height: 160px;
   object-fit: cover;
   border-radius: 16px;
   display: block;
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
   text-align: center;
-  margin: 0 0 16px 0;
+  margin: 0 0 20px 0;
   color: #02162c;
   z-index: 1;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -130,7 +137,7 @@
 .description {
   font-size: 1rem;
   text-align: center;
-  margin: 0 0 20px 0;
+  margin: 0 0 32px 0;
   color: #02162c;
   line-height: 1.5;
   z-index: 1;
@@ -138,7 +145,7 @@
 
 .progressSection {
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 32px;
   z-index: 1;
 }
 
@@ -289,5 +296,12 @@
   100% {
     opacity: 0;
     transform: scale(2);
+  }
+}
+
+@media (max-width: 600px) {
+  .modal {
+    width: 90%;
+    padding: 32px 24px;
   }
 }

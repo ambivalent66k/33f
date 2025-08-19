@@ -7,6 +7,7 @@
   color: #02162c;
   border-bottom: 1px solid #c4c4c4;
   position: relative;
+  flex-shrink: 0;
 }
 
 .logo img {

@@ -28,9 +28,9 @@ export const AchievementsList: React.FC = () => {
   const loading = useAppSelector(selectAchievementsLoading);
   const error = useAppSelector(selectAchievementsError);
   const stats = useAppSelector(selectAchievementsStats);
-  const filters = useAppSelector(selectCurrentFilters);
-  const viewMode = useAppSelector(selectViewMode);
-  const sortState = useAppSelector(selectSortState);
+  const filters = useAppSelector(selectCurrentFilters) as any;
+  const viewMode = useAppSelector(selectViewMode) as any;
+  const sortState = useAppSelector(selectSortState) as any;
 
   useEffect(() => {
     dispatch(fetchAchievements());
@@ -123,7 +123,7 @@ export const AchievementsList: React.FC = () => {
 
           <input
             type="text"
-            placeholder="Поиск по названию или описанию..."
+            placeholder="Поиск..."
             value={filters.search || ''}
             onChange={(e) => handleSearchChange(e.target.value)}
           />

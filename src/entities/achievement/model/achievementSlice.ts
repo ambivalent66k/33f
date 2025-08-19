@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import { Achievement, AchievementCategory, AchievementStatus, AchievementFilter, AchievementStats } from './types';
+import { EntityAchievement, AchievementCategory, AchievementStatus, AchievementFilter, AchievementStats, RootState, AchievementsState } from '@shared/types';
 import { mockData } from '../mockData';
 
 export const fetchAchievements = createAsyncThunk(
@@ -16,13 +16,7 @@ export const updateAchievementStatus = createAsyncThunk(
   }
 );
 
-interface AchievementsState {
-  categories: AchievementCategory[];
-  loading: boolean;
-  error: string | null;
-  filters: AchievementFilter;
-  stats: AchievementStats;
-}
+
 
 const initialState: AchievementsState = {
   categories: [],

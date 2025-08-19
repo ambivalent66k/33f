@@ -1,6 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '@app/store';
-import { Achievement, AchievementCategory, AchievementFilter } from './types';
+import { RootState, EntityAchievement, AchievementCategory, AchievementFilter } from '@shared/types';
 
 export const selectAchievementsState = (state: RootState) => state.achievements;
 export const selectFiltersState = (state: RootState) => state.filters;

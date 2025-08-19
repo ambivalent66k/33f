@@ -1,2 +1,0 @@
-export { TestAddButton } from './TestAddButton';
-

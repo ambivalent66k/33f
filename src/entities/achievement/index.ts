@@ -1,10 +1,10 @@
-export type { 
-  Achievement, 
-  AchievementCategory, 
-  AchievementStatus, 
-  AchievementFilter, 
-  AchievementStats 
-} from './model/types';
+export type {
+  EntityAchievement as Achievement,
+  AchievementCategory,
+  AchievementStatus,
+  AchievementFilter,
+  AchievementStats,
+} from '@shared/types';
 
 export { 
   fetchAchievements, 

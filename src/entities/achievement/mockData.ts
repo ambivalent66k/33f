@@ -1,4 +1,4 @@
-import { AchievementCategory } from './model/types';
+import { AchievementCategory } from '@shared/types';
 
 export const mockData: AchievementCategory[] = [
 	{

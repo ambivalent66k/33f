@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { Box, Typography, Button, TextField } from "@mui/material";
 import { login } from "@app/providers/authProvider";
+import { LoginOverlayProps } from "@shared/types";
 import styles from "./LoginOverlay.module.css";
 
-type Props = {
-  onSuccess?: () => void;
-};
-
-export const LoginOverlay = ({ onSuccess }: Props) => {
+export const LoginOverlay = ({ onSuccess }: LoginOverlayProps) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmationPassword, setConfirmationPassword] = useState("");

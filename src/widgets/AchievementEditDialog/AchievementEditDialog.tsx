@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -19,29 +19,25 @@ import {
 } from '@mui/material';
 import { getAchievement, updateAchievement } from '@app/providers/achievementsProvider';
 import { getAllGroups } from '@app/providers/groupProvider';
-import { uploadImage } from '@app/providers/imagesProvider';
-import { AchievementRequest, Group } from '@shared/api/types';
+import { uploadImage, getImageUrl } from '@app/providers/imagesProvider';
+import { AchievementRequest, Group, AchievementEditDialogProps } from '@shared/types';
+import { usePermissions } from '@shared/lib/hooks/usePermissions';
 import styles from './AchievementEditDialog.module.css';
+import adminStyles from '../../pages/AdminPage/AdminPage.module.css';
 
-type Props = {
-  open: boolean;
-  achievementId: number;
-  onClose: () => void;
-  onUpdated?: () => void;
-};
-
-export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated }: Props) => {
+export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated }: AchievementEditDialogProps) => {
+  const { canEditAchievement } = usePermissions();
   const [loading, setLoading] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [groups, setGroups] = useState<Group[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [currentPhotoUrl, setCurrentPhotoUrl] = useState<string | undefined>(undefined);
+  const [displayPhotoUrl, setDisplayPhotoUrl] = useState<string | undefined>(undefined);
 
   const [formData, setFormData] = useState<AchievementRequest>({
     title: '',
     description: '',
-    photoName: '',
     locked: false,
     requiredProgress: 1,
     groupIds: []
@@ -56,18 +52,55 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
       getAllGroups()
     ])
       .then(function ([ach, groupsData]) {
+        console.log('AchievementEditDialog useEffect - achievement:', ach);
+        console.log('AchievementEditDialog useEffect - groups:', groupsData);
+        console.log('AchievementEditDialog useEffect - achievement groups:', ach.groups);
+        
         setGroups(groupsData);
         setCurrentPhotoUrl(ach.photoUrl);
-        setFormData({
+        
+        if (ach.photoUrl) {
+          if (ach.photoUrl.startsWith('http://') || ach.photoUrl.startsWith('https://')) {
+            setDisplayPhotoUrl(ach.photoUrl);
+          } else {
+            setDisplayPhotoUrl(getImageUrl(ach.photoUrl));
+          }
+        } else {
+          setDisplayPhotoUrl(undefined);
+        }
+        
+        const groupIds = (ach.groups || []).map(function (g) { return g.id; });
+        console.log('AchievementEditDialog useEffect - extracted groupIds:', groupIds);
+        
+        // Извлекаем photoName из ach.photoUrl
+        let photoName: string | undefined;
+        if (ach.photoUrl) {
+          // Если это полный URL, извлекаем имя файла
+          if (ach.photoUrl.includes('/')) {
+            const urlWithoutParams = ach.photoUrl.split('?')[0].split('#')[0];
+            photoName = urlWithoutParams.split('/').pop() || undefined;
+          } else {
+            photoName = ach.photoUrl;
+          }
+        }
+        
+        console.log('AchievementEditDialog useEffect - extracted photoName:', photoName);
+        
+        const newFormData = {
           title: ach.title,
           description: ach.description,
-          photoName: '',
           locked: !!ach.locked,
           requiredProgress: ach.requiredProgress,
-          groupIds: (ach.groups || []).map(function (g) { return g.id; })
-        });
+          groupIds: groupIds,
+          photoName: photoName
+        };
+        
+        console.log('AchievementEditDialog useEffect - new formData:', newFormData);
+        setFormData(newFormData);
+        
       })
       .catch(function (e: any) {
+        console.error('AchievementEditDialog useEffect error:', e);
         var serverMessage = e && e.response && e.response.data && e.response.data.message ? e.response.data.message : null;
         var msg = serverMessage || (e && e.message) || 'Не удалось загрузить данные ачивки';
         setError(msg);
@@ -88,7 +121,12 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
   };
 
   const handleGroupChange = (event: any) => {
-    setFormData(function (prev) { return { ...prev, groupIds: event.target.value as number[] }; });
+    console.log('AchievementEditDialog handleGroupChange - event.target.value:', event.target.value);
+    setFormData(function (prev) { 
+      const newData = { ...prev, groupIds: event.target.value as number[] };
+      console.log('AchievementEditDialog handleGroupChange - new formData:', newData);
+      return newData;
+    });
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,25 +143,66 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
       setError('Пожалуйста, выберите хотя бы одну группу');
       return;
     }
+    
+    // Дополнительная проверка групп
+    if (!Array.isArray(formData.groupIds) || formData.groupIds.some(id => typeof id !== 'number' || id <= 0)) {
+      setError('Некорректные данные групп');
+      return;
+    }
+    
+    // Проверка requiredProgress
+    if (typeof formData.requiredProgress !== 'number' || formData.requiredProgress < 0) {
+      setError('Некорректное значение требуемого прогресса');
+      return;
+    }
+    
     setSaving(true);
     setError(null);
     try {
-      let photoName = '';
+      if (!selectedFile && !currentPhotoUrl) {
+        setError('Добавьте изображение (файл jpg/jpeg)');
+        setSaving(false);
+        return;
+      }
+
+      let payload: AchievementRequest;
       if (selectedFile) {
         const imageResponse = await uploadImage(selectedFile);
-        photoName = imageResponse.photoName;
+        payload = { ...formData, photoName: imageResponse.photoName };
+      } else {
+        // Если файл не выбран, используем photoName из formData
+        payload = { ...formData };
       }
-      const payload: AchievementRequest = { ...formData, photoName };
+      
+      console.log('AchievementEditDialog handleSave - formData:', formData);
+      console.log('AchievementEditDialog handleSave - payload:', payload);
+      console.log('AchievementEditDialog handleSave - groupIds:', payload.groupIds);
+      console.log('AchievementEditDialog handleSave - groupIds type:', typeof payload.groupIds);
+      console.log('AchievementEditDialog handleSave - groupIds isArray:', Array.isArray(payload.groupIds));
+      console.log('AchievementEditDialog handleSave - photoName:', payload.photoName);
+      
+      // Проверяем, что у нас есть photoName
+      if (!payload.photoName) {
+        setError('Не удалось определить имя файла изображения');
+        setSaving(false);
+        return;
+      }
+      
       await updateAchievement(achievementId, payload);
       onUpdated && onUpdated();
       onClose();
     } catch (e: any) {
+      console.error('AchievementEditDialog handleSave error:', e);
       const msg = (e && e.response && e.response.data && e.response.data.message) || e.message || 'Не удалось сохранить изменения';
       setError(msg);
     } finally {
       setSaving(false);
     }
   };
+
+  if (!canEditAchievement) {
+    return null;
+  }
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
@@ -190,10 +269,10 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
             </FormControl>
 
             <Box sx={{ mt: 2 }}>
-              {currentPhotoUrl && (
+              {displayPhotoUrl && (
                 <Box sx={{ mb: 1 }}>
                   <Typography variant="caption" display="block">Текущее изображение</Typography>
-                  <img src={currentPhotoUrl} alt="achievement" style={{ maxWidth: '100%', borderRadius: 4 }} />
+                  <img src={displayPhotoUrl} alt="achievement" style={{ maxWidth: '100%', borderRadius: 4 }} />
                 </Box>
               )}
               <input
@@ -229,10 +308,10 @@ export const AchievementEditDialog = ({ open, achievementId, onClose, onUpdated 
         )}
       </DialogContent>
       <DialogActions className={styles.dialogActions}>
-        <Button onClick={handleSave} variant="contained" disabled={saving || loading} startIcon={saving ? <CircularProgress size={20} /> : null} className={styles.saveButton}>
+        <Button onClick={handleSave} variant="contained" disabled={saving || loading} startIcon={saving ? <CircularProgress size={20} /> : null} className={adminStyles.adminButton}>
           {saving ? 'Сохранение...' : 'Сохранить'}
         </Button>
-        <Button onClick={onClose} disabled={saving} className={styles.cancelButton}>Отмена</Button>
+        <Button onClick={onClose} disabled={saving} className={adminStyles.cancelButton}>Отмена</Button>
       </DialogActions>
     </Dialog>
   );

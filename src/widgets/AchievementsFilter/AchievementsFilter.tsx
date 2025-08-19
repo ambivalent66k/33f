@@ -7,15 +7,11 @@ import {
   Button,
   Box,
 } from "@mui/material";
+import { AchievementsFilterProps } from "@shared/types";
 import styles from "./AchievementsFilter.module.css";
 
-type Props = {
-  value: "all" | "earned" | "in_progress" | "not_earned";
-  onFilterChange: (value: "all" | "earned" | "in_progress" | "not_earned") => void;
-};
-
-export const AchievementsFilter = ({ value, onFilterChange }: Props) => {
-  const handleChange = useCallback((event) => {
+export const AchievementsFilter = ({ value, onFilterChange }: AchievementsFilterProps) => {
+  const handleChange = useCallback((event: any) => {
     const v = event.target.value;
     onFilterChange(v);
   }, [onFilterChange]);

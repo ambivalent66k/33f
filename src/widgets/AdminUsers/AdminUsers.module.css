@@ -1,0 +1,116 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+  padding: 24px;
+}
+
+.tableContainer {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.table {
+  min-width: 650px;
+}
+
+.tableHead {
+  background: #56CCF2;
+}
+
+.tableHeadCell {
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #56CCF2 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+  padding: 14px 12px !important;
+}
+
+.tableRow {
+  border-bottom: 1px solid #E5E7EB;
+  transition: background 0.15s ease;
+}
+
+.tableRow:hover {
+  background: #F9FAFB;
+}
+
+.tableCell {
+  vertical-align: middle !important;
+  border-right: 1px solid #E5E7EB !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  padding: 14px 12px !important;
+  color: #111827 !important;
+}
+
+.idCell {
+  color: #111827;
+  width: 80px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+
+.actionButton {
+  margin-right: 8px !important;
+  color: #374151 !important;
+}
+
+.actionsColumn {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.editIcon {
+  color: #2F80ED !important;
+}
+
+.deleteIcon {
+  color: #EF4444 !important;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  color: #6b7280;
+}
+
+.errorAlert {
+  align-self: stretch;
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+}
+
+.loadingSpinner {
+}
+
+.filtersBar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.paginationBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pageInfo {
+  color: #6b7280;
+}
+
+
