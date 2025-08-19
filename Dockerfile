@@ -15,8 +15,11 @@ RUN npm ci --silent --legacy-peer-deps
 # Копируем все исходники
 COPY . .
 # Создаем .env файл для production
-ENV VITE_API_URL=/api/v1
+ARG VITE_API_URL=/api
+ENV VITE_API_URL=$VITE_API_URL
+RUN echo "VITE_API_URL=$VITE_API_URL" > .env.production
 RUN echo "VITE_API_URL=/api/v1" > .env.production
+>>>>>>> a4e274aa7e20e583ad449b539c2478a7c10307af
 # Собираем приложение
 RUN npm run build
 # Проверяем что собралось
@@ -35,4 +38,3 @@ EXPOSE 80
 # Проверка здоровья
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD wget -q --spider http://localhost/ || exit 1
-CMD ["nginx", "-g", "daemon off;"]

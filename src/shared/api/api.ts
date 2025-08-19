@@ -1,7 +1,7 @@
 import axios from "axios";
 
 function normalizeBaseUrl(raw?: string): string {
-  const defaultPath = "/api/v1";
+  const defaultPath = "/api";
   if (!raw || typeof raw !== "string") return defaultPath;
   try {
     const isAbsolute = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw);
